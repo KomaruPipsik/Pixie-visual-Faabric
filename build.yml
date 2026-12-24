@@ -5,64 +5,32 @@ on:
   workflow_dispatch:
 
 jobs:
-  fabric:
+  build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+
       - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: 21
+
       - uses: gradle/actions/setup-gradle@v5
         with:
           gradle-version: 9.2.0
-      - name: Unpack
-        run: |
-          if [ ! -f pixie-fabric.zip ]; then echo "::error::Upload pixie-fabric.zip to the main page of the repository"; exit 1; fi
-          unzip -q pixie-fabric.zip -d project
+
       - name: Build
-        working-directory: project/CustomMusicPlayer
         run: |
           set -o pipefail
           gradle build 2>&1 | tee build.log
-      - name: Show errors
-        if: failure()
-        run: |
-          cat project/CustomMusicPlayer/*.log 2>/dev/null | grep -E -A3 "error:|What went wrong" | head -n 40 > short.log || true
-          echo "::error::$(sed 's/%/%25/g' short.log | awk '{printf "%s%%0A", $0}')"
-      - uses: actions/upload-artifact@v5
-        with:
-          name: pixie-fabric
-          path: project/CustomMusicPlayer/build/libs/*.jar
 
-  neoforge:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-java@v5
-        with:
-          distribution: temurin
-          java-version: 21
-      - uses: gradle/actions/setup-gradle@v5
-        with:
-          gradle-version: 9.2.0
-      - name: Unpack
-        run: |
-          if [ ! -f pixie-neoforge.zip ]; then echo "::error::Upload pixie-neoforge.zip to the main page of the repository"; exit 1; fi
-          unzip -q pixie-neoforge.zip -d project
-      - name: Build
-        working-directory: project/CustomMusicPlayer
-        run: |
-          set -o pipefail
-          gradle migrateMappings --mappings "net.minecraft:mappings:1.21.11" --output build/mojmap 2>&1 | tee migrate.log
-          rm -rf build/mojmap/com/custommusic/platform
-          gradle -p neoforge build 2>&1 | tee neoforge.log
       - name: Show errors
         if: failure()
         run: |
-          cat project/CustomMusicPlayer/*.log 2>/dev/null | grep -E -A3 "error:|What went wrong" | head -n 40 > short.log || true
+          grep -E -A3 "error:|What went wrong" build.log | head -n 40 > short.log || true
           echo "::error::$(sed 's/%/%25/g' short.log | awk '{printf "%s%%0A", $0}')"
+
       - uses: actions/upload-artifact@v5
         with:
-          name: pixie-neoforge
-          path: project/CustomMusicPlayer/neoforge/build/libs/*.jar
+          name: pixie-visual
+          path: build/libs/*.jar
