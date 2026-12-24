@@ -19,10 +19,13 @@ jobs:
         with:
           gradle-version: 9.2.0
 
+      - name: Unpack
+        run: unzip -q pixie-fabric.zip -d project
+
       - name: Build
         run: |
           set -o pipefail
-          gradle build 2>&1 | tee build.log
+          gradle -p project/CustomMusicPlayer build 2>&1 | tee build.log
 
       - name: Show errors
         if: failure()
@@ -33,4 +36,4 @@ jobs:
       - uses: actions/upload-artifact@v5
         with:
           name: pixie-visual
-          path: build/libs/*.jar
+          path: project/CustomMusicPlayer/build/libs/*.jar
