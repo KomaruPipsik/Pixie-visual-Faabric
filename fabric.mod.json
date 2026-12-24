@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "custom_music_player",
+  "version": "${version}",
+  "name": "Pixie Visual",
+  "description": "Client-side visual pack with a music player, HUD widgets and effects.",
+  "environment": "client",
+  "accessWidener": "pixie.accesswidener",
+  "entrypoints": {
+    "client": [
+      "com.custommusic.platform.FabricEntry"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.18.0",
+    "minecraft": "1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}

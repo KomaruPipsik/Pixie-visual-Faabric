@@ -1,0 +1,13 @@
+{
+  "key.category.custom_music_player.main": "Pixie Visual",
+  "key.custom_music_player.open": "Открыть Pixie Visual",
+  "key.custom_music_player.play_pause": "Воспроизведение / Пауза",
+  "key.custom_music_player.next": "Следующий трек",
+  "key.custom_music_player.previous": "Предыдущий трек",
+  "key.custom_music_player.toggle_island": "Показать / скрыть остров",
+  "key.custom_music_player.zoom": "Зум",
+  "key.custom_music_player.mark_add": "Метка: куда смотрю",
+  "key.custom_music_player.mark_delete": "Метка: удалить, на которую смотрю",
+  "key.custom_music_player.mark_block": "Метка: отметить блок",
+  "key.custom_music_player.mark_corner": "Метка: угол области"
+}

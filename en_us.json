@@ -1,0 +1,13 @@
+{
+  "key.category.custom_music_player.main": "Pixie Visual",
+  "key.custom_music_player.open": "Open Pixie Visual",
+  "key.custom_music_player.play_pause": "Play / Pause",
+  "key.custom_music_player.next": "Next Track",
+  "key.custom_music_player.previous": "Previous Track",
+  "key.custom_music_player.toggle_island": "Show / Hide Island",
+  "key.custom_music_player.zoom": "Zoom",
+  "key.custom_music_player.mark_add": "Mark: where I look",
+  "key.custom_music_player.mark_delete": "Mark: delete the one I look at",
+  "key.custom_music_player.mark_block": "Mark: toggle this block",
+  "key.custom_music_player.mark_corner": "Mark: area corner"
+}
